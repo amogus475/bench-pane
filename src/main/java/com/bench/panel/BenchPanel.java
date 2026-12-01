@@ -11,7 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +32,7 @@ public class BenchPanel implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (openKey.consumeClick()) {
-                mc.setScreen(new PanelScreen());
+                mc.setScreenAndShow(new PanelScreen());
             }
             if (mc.player == null || mc.level == null) return;
             Player p = mc.player;
@@ -89,8 +89,8 @@ public class BenchPanel implements ClientModInitializer {
                 for (int i = 0; i < 36; i++) {
                     if (p.getInventory().getItem(i).is(Items.TOTEM_OF_UNDYING)) {
                         int slot = i < 9 ? i + 36 : i; // слоты хотбара в меню 36..44
-                        mc.gameMode.handleInventoryMouseClick(
-                            p.inventoryMenu.containerId, slot, 40, ClickType.SWAP, p);
+                        mc.gameMode.handleContainerInput(
+                            p.inventoryMenu.containerId, slot, 40, ContainerInput.SWAP, p);
                         totemCooldown = 5;
                         break;
                     }

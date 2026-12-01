@@ -37,7 +37,7 @@ public class PanelScreen extends Screen {
         addToggle(x, y, "Нюкер (копать всё)", () -> Modules.nuker, v -> Modules.nuker = v); y += step;
         addRenderableWidget(Button.builder(Component.literal("Сбросить всё"), b -> {
             Modules.reset();
-            this.minecraft.setScreen(new PanelScreen());
+            this.minecraft.setScreenAndShow(new PanelScreen());
         }).bounds(x, y + 10, 160, 20).build());
     }
 
