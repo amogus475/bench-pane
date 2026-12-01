@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "bench-panel",
+  "version": "1.0.0",
+  "name": "Панель",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.bench.panel.BenchPanel"] },
+  "depends": { "fabricloader": ">=0.20.1", "fabric-api": "*", "minecraft": "26.3" }
+}
